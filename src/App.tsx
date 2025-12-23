@@ -1,35 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Link, Routes, Route } from 'react-router-dom';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Home() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
+    <div>
+      <h1>Home</h1>
+      <p>This is the home page of the React Demo deployed on GitHub Pages.</p>
+      <p>
+        <Link to="/about">Go to About page</Link>
       </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+function About() {
+  return (
+    <div>
+      <h1>About</h1>
+      <p>Refresh this page and see if it 404s.</p>
+      <p>
+        <Link to="/">Back to Home</Link>
+      </p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div style={{ padding: 16 }}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        {/* 兜底：未匹配到的路径也跳到首页 */}
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </div>
+  );
+}
+
+export default App;
